@@ -1,0 +1,15 @@
+# Copy to .github/workflows/check.yml in a public repo. The repo's package.json
+# defines check (lint, typecheck, test, build). Land it only after one green run
+# started from the Actions tab (workflow_dispatch).
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    uses: Kevin-Liu-01/.github/.github/workflows/node.yml@main

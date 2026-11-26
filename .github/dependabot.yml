@@ -1,0 +1,8 @@
+# Third-party actions are pinned to SHAs only here; callers use @main, so one
+# update reaches every repo.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
